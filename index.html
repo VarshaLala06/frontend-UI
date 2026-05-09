@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            overflow-x:hidden;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            max-width:100% !important;
+            width:100% !important;
+            padding-left:0 !important;
+            padding-right:0 !important;
+            margin-left:0 !important;
+            margin-right:0 !important;
+        }
+
+        .nav{
+            display:flex;
+            align-items:center;
+            background-color:rgb(241, 225, 196);
+            justify-content:space-between;
+            height:70px;
+        }
+
+        .brand{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            margin-left:25px;
+        }
+
+        .brand-logo{
+            width:2.35rem;
+            height:2.35rem;
+            place-items:center;
+            display:grid;
+            color:black;
+            background-color:orange;
+            border-radius:50%;
+            box-shadow:0 10px 22px #f06c0047;
+        }
+
+        .brand-name{
+            font-size:1.2rem;
+            font-weight:500;
+        }
+
+        .nav-items{
+            display:flex;
+            gap:40px;
+            color:rgb(91, 65, 16);
+            font-weight:bold;
+        }
+
+        .btn{
+            background-color:white;
+            color:black;
+            border-radius:40px;
+            border:1px solid #e0d2b8;
+            height:40px;
+            margin-right:25px;
+            padding-left:15px;
+            padding-right:15px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .main{
+            position:relative;
+        }
+
+        .main-img{
+            height:680px;
+            width:100%;
+            object-fit:cover;
+        }
+
+        .overlay{
+            position:absolute;
+            inset:0;
+            background:rgba(0,0,0,0.45);
+        }
+
+        .img-details{
+            display:flex;
+            flex-direction:column;
+            gap:20px;
+            position:absolute;
+            top:45%;
+            left:40px;
+            transform:translateY(-50%);
+            width:500px;
+        }
+
+        .text1{
+            color:orange;
+            font-size:15px;
+            font-weight:bold;
+        }
+
+        .text2{
+            color:white;
+            font-size:120px;
+            font-weight:bold;
+            line-height:1;
+            margin:0;
+        }
+
+        .text3{
+            color:white;
+            font-size:19px;
+            font-weight:400;
+        }
+
+        .menu-btn{
+            background-color:#ffb627;
+            color:black;
+            border:none;
+            padding:14px 28px;
+            border-radius:40px;
+            font-weight:bold;
+            margin-right:15px;
+        }
+        
+        .table-btn{
+            background-color:transparent;
+            color:white;
+            border:1px solid rgba(255,255,255,0.5);
+            padding:14px 28px;
+            border-radius:40px;
+            font-weight:bold;
+        }
+
+        .main-container{
+            width:100%;
+            padding:30px;
+            background-color:rgb(241, 225, 196);
+        }
+
+        .top-text{
+            color:#f28b1d;
+            font-weight:bold;
+            font-size:15px;
+            text-transform:uppercase;
+        }
+
+        .title-row{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:13px;
+        }
+
+        .dish-count{
+            font-size:18px;
+            font-weight:600;
+            color:#6f4d2d;
+        }
+
+        .stats{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:20px;
+            margin-bottom:20px;
+        }
+
+        .card{
+            background:#fff;
+            border:1px solid #ead6b0;
+            border-radius:14px;
+            padding:10px 16px;
+        }
+
+        .card h2{
+            color:#ff7b00;
+            font-size:42px;
+            margin-bottom:2px;
+        }
+
+        .card p{
+            font-size:20px;
+            font-weight:700;
+            color:#4d3825;
+        }
+
+        .filter-box{
+            background:#fff;
+            border:1px solid #ead6b0;
+            border-radius:14px;
+            padding:18px;
+            margin-bottom:25px;
+        }
+
+        .categories{
+            display:flex;
+            gap:12px;
+            flex-wrap:wrap;
+            margin-bottom:20px;
+        }
+
+        .categories button{
+            padding:12px 20px;
+            border-radius:30px;
+            border:1px solid #e5cfa6;
+            background:#f8edd5;
+            font-size:18px;
+            font-weight:600;
+            cursor:pointer;
+            color:#6a4a2c;
+        }
+
+        .categories .active{
+            background:#ffab2e;
+            color:#000;
+            border:none;
+        }
+
+        .menu-grid{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:20px;
+        }
+
+        .food-card{
+            background:white;
+            border-radius:18px;
+            overflow:hidden;
+            transition:0.3s ease;
+        }
+
+        .food-card img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+            display:block;
+        }
+        .food-card:hover{
+          transform:translateY(-10px);
+          box-shadow:0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .innerflex{
+            padding:15px;
+            display:flex;
+            flex-direction:column;
+            gap:5px;
+            margin-bottom: 20px;
+        }
+
+        .innerflex div:nth-child(1){
+            color:#7a5b35;
+            font-weight:bold;
+        }
+
+        .innerflex div:nth-child(2){
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .innerflex div:nth-child(3){
+            color:#666;
+        }
+
+        .section{
+            padding:80px 30px;
+            background:#f4ead7;
+        }
+
+        .section .container{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:60px;
+            align-items:center;
+        }
+
+        .image-box img{
+            width:100%;
+            height:500px;
+            object-fit:cover;
+            border-radius:24px;
+            display:block;
+        }
+
+        .content{
+            display:flex;
+            flex-direction:column;
+            gap:10px;
+        }
+
+        .heading{
+            font-size:60px;
+            line-height:1.05;
+            font-weight:600;
+            color:#1d1007;
+        }
+
+        .description{
+            font-size:17px;
+            color:#6d5235;
+        }
+
+        .tags{
+            display:flex;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        .tag{
+            padding:14px 22px;
+            border-radius:30px;
+            border:1px solid #dfc79d;
+            background:#f6e7c8;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .tag:hover{
+            background:#ffb321;
+            border-color:#ffb321;
+        }
+
+        @media (max-width: 992px) {
+        .menu-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .section .container {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+    }
+
+    @media (max-width: 576px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+    }
+    </style>
+
+</head>
+<body>
+    <div class="nav">
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <div class="brand-name">Sunbite</div>
+        </div>
+        <div class="nav-items">
+            <div>Menu</div>
+            <div>About</div>
+            <div>Contact</div>
+        </div>
+        <button type="button" class="btn">Dark</button>
+    </div>
+    <div class="main">
+        <img class="main-img" src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1800&q=85" alt="">
+          <div class="overlay"></div>
+        <div class="img-details">
+                <div class="text1">FRESH MENU, LIVE FROM THE KITCHEN</div>
+                <div class="text2">Sunbite Kitchen</div>
+                <div class="text3">Warm pastas, bright drinks, crisp snacks, and desserts made for sunny lunches, late cravings, and easy table talk.</div>
+                <div class="2btns">
+                    <button class="menu-btn">Explore menu</button>
+                    <button class="table-btn">Book a table</button>
+                </div>
+        </div>
+    </div>
+
+
+    <div class="main-container">
+
+    <p style="margin-top: 20px;" class="top-text">Curated Cravings</p>
+
+    <div class="title-row">
+      <h2 style="font-weight: bold;">Food menu</h2>
+      <p class="dish-count">20 of 20 dishes shown</p>
+    </div>
+
+    <div class="stats">
+
+      <div class="card">
+        <h2>20</h2>
+        <p>Total dishes</p>
+      </div>
+
+      <div class="card">
+        <h2>8</h2>
+        <p>Categories</p>
+      </div>
+
+      <div class="card">
+        <h2>9</h2>
+        <p>Chef picks</p>
+      </div>
+
+    </div>
+
+    <div class="filter-box">
+
+      <div class="categories">
+        <button class="active">All</button>
+        <button>Chinese</button>
+        <button>Dessert</button>
+        <button>Drink</button>
+        <button>Mexican</button>
+        <button>Pasta</button>
+        <button>Sandwich</button>
+        <button>Snacks</button>
+        <button>Wrap</button>
+      </div>
+
+      
+
+    </div>
+
+
+    <div class="menu-grid">
+
+      <div class="food-card">
+        <!-- <span class="badge">Chef pick</span> -->
+        <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div>Pasta</div>
+            <div>Veg Pasta Alfredo</div>
+            <div>Creamy Alfredo pasta with vegetables.</div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div class="text">Drink</div>
+            <div>Cold coffee</div>
+            <div>Chilled coffee with ice cream topping.</div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div class="text">Dessert</div>
+            <div>Brownie</div>
+            <div>Warm chocolate brownie with fudge.</div>
+        </div>
+      </div>
+<!-- 4 -->
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1550317138-10000687a72b?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div class="text">Sandwich</div>
+            <div>Club Sandwich</div>
+            <div>Triple layered sandwich with chicken and veggies.</div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="innerflex">
+            <div class="text">Drink</div>
+            <div>Cold coffee</div>
+            <div>Chilled coffee with ice cream topping.</div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <img src="	https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div class="text">Snacks</div>
+            <div>French Fries</div>
+            <div>Crispy golden french fries.</div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <img src="https://cdn.uengage.io/uploads/18085/image-646359-1717590397.jpeg" alt="">
+        <div class="innerflex">
+            <div class="text">Wrap</div>
+            <div>Paneer Wrap</div>
+            <div>Spicy paneer wrap with sauces.</div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div class="text">Mexican</div>
+            <div>Tacos</div>
+            <div>Mexican tacos filled with meat and veggies.</div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div class="text">Chinese</div>
+            <div>Noodles</div>
+            <div>Stir fried noodles with vegetables.</div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div class="text">Chinese</div>
+            <div>Momos</div>
+            <div>Steamed dumplings served with spicy chutney.</div>
+        </div>
+      </div>
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div class="text">Drink</div>
+            <div>Chocolate Milkshake</div>
+            <div>Thick chocolate milkshake with whipped cream.</div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <img src="https://steviala.com/wp-content/uploads/2020/04/lime.jpg" alt="">
+        <div class="innerflex">
+            <div class="text">Drink</div>
+            <div>Lemon Juice</div>
+            <div>Fresh lemon juice with mint.</div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div class="text">Dessert</div>
+            <div>Ice Cream Sundae</div>
+            <div>Vanilla ice cream topped with chocolate syrup.</div>
+        </div>
+      </div>
+      <div class="food-card">
+        <img src="	https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div class="text">Sandwich</div>
+            <div>Grilled Sandwich</div>
+            <div>Toasted sandwich with vegetables and cheese.</div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div class="text">Wrap</div>
+            <div>Chicken Wrap</div>
+            <div>Grilled chicken wrap with fresh veggies.</div>
+        </div>
+      </div>
+
+
+      <div class="food-card">
+        <img src="	https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=800&q=80" alt="">
+        <div class="innerflex">
+            <div class="text">Snacks</div>
+            <div>Onion Rings</div>
+            <div>Deep fried crispy onion rings.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <section class="section">
+
+      
+    <div class="container">
+      <div class="image-box">
+        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1000&q=82" alt="">
+      </div>
+
+      <div class="content">
+        <p style="color:#976530; font-weight:700; font-size:15px;">
+          MADE TO BROWSE BEAUTIFULLY
+        </p>
+
+        <h1 class="heading">
+          Fresh choices, clear details, quick decisions.
+        </h1>
+
+        <p class="description">
+          We build every plate around sunny produce, toasted spices,
+          slow sauces, and the kind of comfort food that still feels
+          fresh. Come for the warm kitchen energy, stay for the next bite.
+        </p>
+
+        <div class="tags">
+          <button class="tag">Fresh prep</button>
+          <button class="tag">Chef picks</button>
+          <button class="tag">Small batch sauces</button>
+          <button class="tag">Cafe classics</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>
